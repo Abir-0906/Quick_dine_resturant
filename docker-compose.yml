@@ -1,0 +1,38 @@
+
+services:
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: quickdine-server
+
+    restart: unless-stopped
+
+    env_file:
+      - ./server/.env
+
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+
+    expose:
+      - "5000"
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+
+    container_name: quickdine-client
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      - server
